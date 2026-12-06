@@ -1,0 +1,48 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DAY TO DAY{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'daytoday/images/favicon.ico' %}">
+
+    <!-- 1. Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    
+    <!-- 2. Your Custom CSS (must come AFTER Bootstrap) -->
+    <link rel="stylesheet" href="{% static 'daytoday/style.css' %}">
+
+</head>
+<body>
+    
+
+    <!-- Navbar that stays horizontal -->
+    <nav class="navbar navbar-expand navbar-dark bg-dark py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold tracking-wide" href="{% url 'daytoday:home' %}">DAY TO DAY</a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a class="nav-link text-light" href="{% url 'daytoday:home' %}">Home</a>
+                <a class="nav-link text-light" href="{% url 'daytoday:completed_todos' %}">Completed Tasks</a>
+                <a class="btn btn-sm px-3 rounded-pill" href="{% url 'daytoday:todo_add' %}">+ New Todo</a>
+                <form action="{% url 'daytoday:logout' %}" method="post" class="d-inline m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link text-light bg-transparent border-0 p-0">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+
+    
+    <main class="py-4">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+</body>
+</html>

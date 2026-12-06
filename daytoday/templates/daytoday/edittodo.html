@@ -1,0 +1,239 @@
+{% extends 'daytoday/base.html' %}
+
+{% block content %}
+<style>
+  :root {
+    --brutal-bg: #f4f4f0;
+    --brutal-surface: #ffffff;
+    --brutal-ink: #111111;
+    --brutal-primary: #ffde00; /* Acid Yellow */
+    --brutal-primary-hover: #ffea54;
+    --brutal-secondary: #ff6b6b; /* Coral Red */
+    --brutal-accent: #5ce1e6; /* Cyan Focus */
+    --brutal-border: 3px solid #111111;
+    --brutal-shadow: 6px 6px 0px #111111;
+    --brutal-shadow-sm: 4px 4px 0px #111111;
+    --font-mono: 'Space Mono', 'Courier New', Courier, monospace;
+    --font-sans: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .brutal-wrapper {
+    background-color: var(--brutal-bg);
+    padding: 3rem 1rem;
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: var(--font-mono);
+    color: var(--brutal-ink);
+  }
+
+  .brutal-card {
+    background: var(--brutal-surface);
+    border: var(--brutal-border);
+    box-shadow: 10px 10px 0px var(--brutal-ink);
+    width: 100%;
+    max-width: 560px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  /* Header Block */
+  .brutal-header {
+    border-bottom: var(--brutal-border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brutal-header h2 {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .brutal-badge {
+    background: var(--brutal-secondary);
+    color: var(--brutal-ink);
+    border: 2px solid var(--brutal-ink);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px var(--brutal-ink);
+    white-space: nowrap;
+  }
+
+  /* Django {{ form.as_p }} Styling */
+  .brutal-form p {
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brutal-form label {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.45rem;
+    display: inline-block;
+  }
+
+  .brutal-form input[type="text"],
+  .brutal-form input[type="email"],
+  .brutal-form input[type="number"],
+  .brutal-form input[type="date"],
+  .brutal-form input[type="datetime-local"],
+  .brutal-form input[type="url"],
+  .brutal-form textarea,
+  .brutal-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--brutal-ink);
+    background: var(--brutal-surface);
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
+    border-radius: 0;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+  }
+
+  .brutal-form input:focus,
+  .brutal-form textarea:focus,
+  .brutal-form select:focus {
+    outline: none;
+    background-color: var(--brutal-accent);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--brutal-ink);
+  }
+
+  /* Custom Brutalist Checkbox */
+  .brutal-form input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border: var(--brutal-border);
+    background: var(--brutal-surface);
+    box-shadow: 3px 3px 0px var(--brutal-ink);
+    cursor: pointer;
+    position: relative;
+    margin-top: 0.25rem;
+  }
+
+  .brutal-form input[type="checkbox"]:checked {
+    background: var(--brutal-primary);
+  }
+
+  .brutal-form input[type="checkbox"]:checked::after {
+    content: "✔";
+    position: absolute;
+    top: -3px;
+    left: 4px;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--brutal-ink);
+  }
+
+  /* Django Help Text & Errors */
+  .brutal-form .helptext {
+    font-size: 0.78rem;
+    margin-top: 0.4rem;
+    color: #444;
+  }
+
+  .brutal-form ul.errorlist {
+    list-style: none;
+    padding: 0.5rem 0.75rem;
+    margin: 0 0 0.75rem 0;
+    background: var(--brutal-secondary);
+    border: 2px solid var(--brutal-ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 3px 3px 0px var(--brutal-ink);
+  }
+
+  /* Action Buttons */
+  .brutal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: var(--brutal-border);
+  }
+
+  .brutal-btn {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.4rem;
+    border: var(--brutal-border);
+    box-shadow: var(--brutal-shadow-sm);
+    cursor: pointer;
+    color: var(--brutal-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+
+  .brutal-btn-primary {
+    background-color: var(--brutal-primary);
+    flex: 2;
+  }
+
+  .brutal-btn-primary:hover {
+    background-color: var(--brutal-primary-hover);
+  }
+
+  .brutal-btn-secondary {
+    background-color: var(--brutal-surface);
+    flex: 1;
+  }
+
+  .brutal-btn-secondary:hover {
+    background-color: #e5e5e0;
+  }
+
+  /* Tactile Press Effect */
+  .brutal-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px var(--brutal-ink);
+  }
+</style>
+
+<div class="brutal-wrapper">
+  <div class="brutal-card">
+    <div class="brutal-header">
+      <h2>Edit Task</h2>
+      <span class="brutal-badge">MODE // UPDATE</span>
+    </div>
+
+    <form method="post" class="brutal-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="brutal-actions">
+        <button type="submit" class="brutal-btn brutal-btn-primary">
+          Save Changes &rarr;
+        </button>
+        <a href="{% url 'daytoday:home' %}" class="brutal-btn brutal-btn-secondary">
+          &larr; Home
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

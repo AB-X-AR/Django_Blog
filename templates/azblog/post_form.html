@@ -6,7 +6,7 @@
 
 <div class="container mt-4">
     <h2>Create New Blog Post</h2>
-    <form acion="{% url 'post_create' %}" method="post">
+    <form acion="{% url 'azblog:post_create' %}" method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn btn-primary">Publish Post</button>

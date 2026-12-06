@@ -69,3 +69,23 @@ class SecurityAuditTests(TestCase):
         blocked_res = self.client.post('/admin/login/', {'username': 'test', 'password': 'wrong'})
         self.assertEqual(blocked_res.status_code, 429)
         self.assertIn(b"Too many login attempts", blocked_res.content)
+
+    def test_root_login_rate_limiting_and_xff_spoof_resistance(self):
+        """Root blog login (POST /) should be rate-limited even with spoofed X-Forwarded-For."""
+        cache.clear()
+        for i in range(5):
+            res = self.client.post(
+                '/',
+                {'username': 'author1', 'password': 'wrong'},
+                HTTP_X_FORWARDED_FOR=f'10.0.0.{i}, 203.0.113.50',
+            )
+            self.assertEqual(res.status_code, 200)
+
+        # 6th attempt with a different spoofed leftmost IP should still be blocked (429)
+        blocked_res = self.client.post(
+            '/',
+            {'username': 'author1', 'password': 'wrong'},
+            HTTP_X_FORWARDED_FOR='10.0.0.99, 203.0.113.50',
+        )
+        self.assertEqual(blocked_res.status_code, 429)
+        self.assertIn(b"Too many login attempts", blocked_res.content)

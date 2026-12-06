@@ -1,0 +1,240 @@
+:root {
+--brutal-bg: #f4f4f0;
+--brutal-surface: #ffffff;
+--brutal-ink: #111111;
+--brutal-primary: #ffde00; /* Acid Yellow */
+--brutal-green: #4ade80;   /* Punchy Mint Green */
+--brutal-red: #ff6b6b;     /* Coral Red */
+--brutal-accent: #5ce1e6;  /* Cyan */
+--brutal-border: 3px solid #111111;
+--brutal-shadow: 6px 6px 0px #111111;
+--brutal-shadow-sm: 3px 3px 0px #111111;
+--font-mono: 'Space Mono', 'Courier New', Courier, monospace;
+--font-sans: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.brutal-dashboard {
+background-color: var(--brutal-bg);
+font-family: var(--font-mono);
+color: var(--brutal-ink);
+padding: 2.5rem 0;
+min-height: 85vh;
+}
+
+/* 3-Column Grid Layout */
+.brutal-3col-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+align-items: start;
+}
+
+@media (max-width: 992px) {
+.brutal-3col-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (max-width: 768px) {
+.brutal-3col-grid {
+    grid-template-columns: 1fr;
+}
+}
+
+/* Main Container Boxes (Col 1+2 & Col 3) */
+.brutal-container-box {
+background: var(--brutal-surface);
+border: var(--brutal-border);
+box-shadow: var(--brutal-shadow);
+padding: 1.5rem;
+}
+
+.brutal-span-2 {
+grid-column: span 2;
+}
+
+@media (max-width: 992px) {
+.brutal-span-2 {
+    grid-column: span 2;
+}
+}
+
+@media (max-width: 768px) {
+.brutal-span-2 {
+    grid-column: span 1;
+}
+}
+
+/* Container Headers */
+.brutal-box-header {
+font-family: var(--font-sans);
+font-size: 1.25rem;
+text-transform: uppercase;
+letter-spacing: -0.02em;
+background: var(--brutal-primary);
+color: var(--brutal-ink);
+border-bottom: var(--brutal-border);
+padding: 0.75rem 1.25rem;
+margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.brutal-box-header.dark-header {
+background: var(--brutal-ink);
+color: var(--brutal-surface);
+}
+
+/* Sub-grid inside the 2-column Active Todos container */
+.brutal-cards-subgrid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 1.25rem;
+}
+
+@media (max-width: 576px) {
+.brutal-cards-subgrid {
+    grid-template-columns: 1fr;
+}
+}
+
+/* Individual Todo Cards */
+.brutal-todo-card {
+background: var(--brutal-bg) !important;
+border: var(--brutal-border) !important;
+border-radius: 0 !important;
+box-shadow: var(--brutal-shadow-sm) !important;
+transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-todo-card:hover {
+transform: translate(-2px, -2px);
+box-shadow: 5px 5px 0px var(--brutal-ink) !important;
+}
+
+.brutal-card-trigger {
+min-height: 115px;
+cursor: pointer;
+padding: 1rem !important;
+transition: background-color 0.1s ease;
+}
+
+.brutal-card-trigger[aria-expanded="true"] {
+background-color: var(--brutal-accent);
+}
+
+.brutal-card-title {
+font-family: var(--font-mono);
+font-weight: 700;
+font-size: 1rem;
+line-height: 1.35;
+color: var(--brutal-ink);
+}
+
+.brutal-card-hint {
+font-size: 0.7rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+color: var(--brutal-ink);
+background: var(--brutal-surface);
+border: 2px solid var(--brutal-ink);
+padding: 0.15rem 0.45rem;
+display: inline-block;
+width: fit-content;
+}
+
+/* Action Drawer & Buttons */
+.brutal-drawer {
+border-top: var(--brutal-border) !important;
+background-color: var(--brutal-surface) !important;
+border-radius: 0 !important;
+}
+
+.brutal-action-btn {
+font-family: var(--font-mono);
+font-size: 0.78rem;
+font-weight: 700;
+text-transform: uppercase;
+color: var(--brutal-ink) !important;
+border: 2px solid var(--brutal-ink) !important;
+border-radius: 0 !important;
+box-shadow: 2px 2px 0px var(--brutal-ink);
+padding: 0.4rem 0.6rem;
+text-decoration: none;
+display: block;
+transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.brutal-action-btn:active {
+transform: translate(2px, 2px);
+box-shadow: 0px 0px 0px var(--brutal-ink);
+}
+
+.brutal-btn-complete { background-color: var(--brutal-green); }
+.brutal-btn-edit { background-color: var(--brutal-primary); }
+.brutal-btn-delete { background-color: var(--brutal-red); }
+
+/* Completed Todos List (Column 3) */
+.brutal-comp-item {
+padding: 0.7rem 0;
+border-bottom: 2px dashed var(--brutal-ink);
+font-size: 0.85rem;
+color: #555;
+text-decoration: line-through;
+font-weight: 600;
+}
+
+.brutal-comp-item:last-child {
+border-bottom: none;
+padding-bottom: 0;
+}
+
+.brutal-empty {
+grid-column: span 2;
+border: 2px dashed var(--brutal-ink);
+padding: 2.5rem 1rem;
+font-weight: 700;
+text-transform: uppercase;
+text-align: center;
+}
+
+/* Auto-style Django Form Inputs */
+.todo-form input[type="text"],
+.todo-form input[type="date"],
+.todo-form input[type="datetime-local"],
+.todo-form textarea,
+.todo-form select {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-form input:focus,
+.todo-form textarea:focus,
+.todo-form select:focus {
+    background-color: #ffffff;
+    border-color: #3b82f6;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Primary Button matching Midnight Navy theme */
+.btn-primary {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: #1e293b;
+    border-color: #1e293b;
+}

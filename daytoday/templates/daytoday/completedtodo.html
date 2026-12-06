@@ -1,0 +1,21 @@
+{% extends 'daytoday/base.html' %}
+{% block content %}
+
+<div class="container brutal-container-box">
+    {% for item in completed_todos %}
+    <div>
+
+        
+        <form action="{% url 'daytoday:todo_markincomplete' item.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="brutal-action-btn" style="width: 100%; text-align: left; cursor: pointer;">{{ item.title }}</button>
+        </form>
+    </div>
+    
+    {% empty %}
+    <p>No completed Todos </p>
+
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -17,22 +17,26 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'home' %}">AZ Blog</a>
+            <a class="navbar-brand fw-bold" href="{% url 'azblog:home' %}">AZ Blog</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="{% url 'home' %}">Home</a>
+                        <a class="nav-link active" href="{% url 'azblog:home' %}">Home</a>
                     </li>
                     <br>
                     <li>
-                        <a class="nav-link active" href="{% url 'post_create' %}" >New Post</a>
+                        <a class="nav-link active" href="{% url 'azblog:post_create' %}" >New Post</a>
                     </li>
                     <br>
                     <li>
-                        <form action="{% url 'logout' %}" method="post">
+                        <a class="nav-link active" href="{% url 'daytoday:home' %}" >Todo App</a>
+                    </li>
+                    <br>
+                    <li>
+                        <form action="{% url 'azblog:logout' %}" method="post">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-outline-danger rounded-pill px-4 py-2 fw-semibold">Logout</button>
                         </form>

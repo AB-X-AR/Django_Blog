@@ -1,0 +1,181 @@
+{% extends 'daytoday/base.html' %}
+
+{% block content %}
+{% load static %}
+
+<style>
+  /* Neobrutalist Pagination Styling to match your brutal-dashboard */
+  .brutal-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid #000;
+    flex-wrap: wrap;
+  }
+  .brutal-page-btn {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+    background-color: #fff;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0px #000;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .brutal-page-btn:hover {
+    background-color: #f8f9fa;
+    color: #000;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px #000;
+  }
+  .brutal-page-btn.active {
+    background-color: #000;
+    color: #fff;
+    box-shadow: none;
+    transform: translate(1px, 1px);
+  }
+  .brutal-page-btn.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    box-shadow: none;
+  }
+</style>
+
+<div class="brutal-dashboard">
+  <div class="container">
+    
+    <!-- 3-COLUMN GRID SYSTEM -->
+    <div class="brutal-3col-grid">
+      
+      <!-- COLUMNS 1 & 2: Daily Todos Container -->
+      <div class="brutal-container-box brutal-span-2 d-flex flex-column justify-content-between">
+        <div>
+          <div class="brutal-box-header">
+            <span>Daily Todos</span>
+            <span>[{{ incom.paginator.count }}]</span>
+          </div>
+
+          <div class="brutal-cards-subgrid">
+            {% for item in incom %}
+            <div class="card brutal-todo-card h-100">
+              
+              <!-- Clickable Title Area -->
+              <div class="card-body brutal-card-trigger d-flex flex-column justify-content-between" 
+                   role="button" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#actions-{{ item.id }}" 
+                   aria-expanded="false" 
+                   aria-controls="actions-{{ item.id }}">
+                
+                <h6 class="brutal-card-title mb-3">{{ item.title }}</h6>
+                <span class="brutal-card-hint">Options &darr;</span>
+              </div>
+
+              <!-- Hidden Action Drawer -->
+              <div class="collapse brutal-drawer" id="actions-{{ item.id }}">
+                <div class="p-2 d-flex flex-column gap-2">
+                  <form action="{% url 'daytoday:todo_markcomplete' item.pk %}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" class="brutal-action-btn brutal-btn-complete">Mark Complete</button>
+                  </form>
+                  <form action="{% url 'daytoday:todo_update' item.pk %}" method="get">
+                      <button type="submit" class="brutal-action-btn brutal-btn-complete">
+                          Edit Task
+                      </button>
+                  </form>
+                  
+                  <form action="{% url 'daytoday:todo_delete' item.pk %}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" class="brutal-action-btn brutal-btn-complete" onclick="return confirm('Are you sure you want to delete this task');">
+                          Delete Task
+                      </button>
+                  </form>
+                </div>
+              </div>
+
+            </div>
+            {% empty %}
+            <div class="brutal-empty">
+              [ 0 ACTIVE TASKS // ALL CLEAR ]
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Daily Todos Pagination Bar -->
+        {% if incom.has_other_pages %}
+        <nav aria-label="Daily todos pagination" class="brutal-pagination">
+          {% if incom.has_previous %}
+            <a class="brutal-page-btn" href="?incom_page={{ incom.previous_page_number }}&comp_page={{ comptodo.number }}">&larr; Prev</a>
+          {% else %}
+            <span class="brutal-page-btn disabled">&larr; Prev</span>
+          {% endif %}
+
+          {% for num in incom.paginator.page_range %}
+            {% if incom.number == num %}
+              <span class="brutal-page-btn active">{{ num }}</span>
+            {% else %}
+              <a class="brutal-page-btn" href="?incom_page={{ num }}&comp_page={{ comptodo.number }}">{{ num }}</a>
+            {% endif %}
+          {% endfor %}
+
+          {% if incom.has_next %}
+            <a class="brutal-page-btn" href="?incom_page={{ incom.next_page_number }}&comp_page={{ comptodo.number }}">Next &rarr;</a>
+          {% else %}
+            <span class="brutal-page-btn disabled">Next &rarr;</span>
+          {% endif %}
+        </nav>
+        {% endif %}
+      </div>
+
+      <!-- COLUMN 3: Completed Todos Container -->
+      <div class="brutal-container-box d-flex flex-column justify-content-between">
+        <div>
+          <div class="brutal-box-header dark-header">
+            <span>Comp Todo</span>
+            <span>[{{ comptodo.paginator.count }}]</span>
+          </div>
+
+          <ul class="list-unstyled mb-0">
+            {% for completed in comptodo %}
+            <li class="brutal-comp-item">
+              ✓ {{ completed.title }}
+            </li>
+            {% empty %}
+            <li class="small fw-bold text-muted">No completed tasks yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Completed Todos Pagination Bar -->
+        {% if comptodo.has_other_pages %}
+        <nav aria-label="Completed todos pagination" class="brutal-pagination">
+          {% if comptodo.has_previous %}
+            <a class="brutal-page-btn" href="?comp_page={{ comptodo.previous_page_number }}&incom_page={{ incom.number }}">&larr;</a>
+          {% else %}
+            <span class="brutal-page-btn disabled">&larr;</span>
+          {% endif %}
+
+          <span class="small fw-bold px-2">
+            {{ comptodo.number }} / {{ comptodo.paginator.num_pages }}
+          </span>
+
+          {% if comptodo.has_next %}
+            <a class="brutal-page-btn" href="?comp_page={{ comptodo.next_page_number }}&incom_page={{ incom.number }}">&rarr;</a>
+          {% else %}
+            <span class="brutal-page-btn disabled">&rarr;</span>
+          {% endif %}
+        </nav>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

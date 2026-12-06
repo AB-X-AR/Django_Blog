@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.http import Http404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.utils.http import url_has_allowed_host_and_scheme
 from .models import Post
 from .forms import PostForm
 from django.core.exceptions import PermissionDenied
@@ -17,7 +18,10 @@ def user_login(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            return redirect('home')
+            next_url = request.GET.get('next')
+            if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+                return redirect(next_url)
+            return redirect('azblog:home')
         else:
             messages.error(request, 'Invalid username or password')
     return render(request, 'azblog/login.html') 
@@ -25,8 +29,8 @@ def user_login(request):
 def user_logout(request):
     if request.method == 'POST':
         logout(request)
-        return redirect('login')
-    return redirect('home')
+        return redirect('azblog:login')
+    return redirect('azblog:home')
 
 def home(request):
     posts = Post.objects.filter(status='published')
@@ -53,13 +57,14 @@ def post_create(request):
             post.author = request.user
             post.save()
 
-            return redirect('post_detail', pk=post.pk)
+            return redirect('azblog:post_detail', pk=post.pk)
 
     else:
         form = PostForm()
 
     return render(request, 'azblog/post_form.html', {'form': form})
         
+# UPDATE
 @login_required
 def post_update(request, pk):
     post = get_object_or_404(Post, pk=pk, author=request.user)
@@ -67,10 +72,10 @@ def post_update(request, pk):
         form = PostForm(request.POST, instance=post)
         if form.is_valid():
             form.save()
-            return redirect('post_detail', pk=post.pk)
+            return redirect('azblog:post_detail', pk=post.pk)
     else:
         form = PostForm(instance=post)
-        return render(request, "azblog/post_form.html", {'form':form, 'pk':post.pk})
+    return render(request, "azblog/post_form.html", {'form':form, 'pk':post.pk})
         
 @login_required
 def post_delete(request, pk):
@@ -82,7 +87,7 @@ def post_delete(request, pk):
         if request.user.check_password(password):
             post.delete()
             messages.success(request, 'Post Deleted Successfully')
-            return redirect('home')
+            return redirect('azblog:home')
         else:
             messages.error(request, 'Incorrect password. Post was not deleted')
     return render(request, 'azblog/post_confirm_delete.html', {'post':post})
